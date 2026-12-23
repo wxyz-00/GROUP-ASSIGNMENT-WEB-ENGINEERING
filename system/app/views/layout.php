@@ -14,7 +14,7 @@
 <?php if ($student): ?>
 <header class="top">
     <div class="wrap bar">
-        <a class="brand" href="?page=profile"><img alt="MyIntern" src="assets/myintern-logo.png">MyIntern</a>
+        <a class="brand" href="?page=profile"><img alt="" src="assets/myintern-logo.png"><span>MyIntern<small>Student portal</small></span></a>
         <nav aria-label="Student portal">
             <?php foreach (['profile'=>'Profile', 'eligibility'=>'Eligibility', 'companies'=>'Companies', 'placement'=>'Placement', 'documents'=>'Documents'] as $key => $text): ?>
                 <a href="?page=<?= $key ?>" <?= $page === $key ? 'aria-current="page"' : '' ?>><?= icon($key) ?><?= $text ?></a>
@@ -32,13 +32,14 @@
 <main id="content" class="<?= $student ? 'wrap workspace' : 'auth' ?>">
     <?php if (!$student): ?>
         <div class="poster">
-            <a class="brand" href="?page=login"><img src="assets/myintern-logo.png" alt="MyIntern">MyIntern</a>
+            <a class="brand" href="?page=login"><img src="assets/myintern-logo.png" alt=""><span>MyIntern<small>Student portal</small></span></a>
             <p>Industrial Training<br>Portal</p>
-            <span>Faculty of Computing and Informatics</span>
+            <span>Faculty of Computing and Informatics<br>Universiti Malaysia Sabah</span>
         </div>
         <div class="account <?= $page === 'register' ? 'signup' : '' ?>">
     <?php endif; ?>
     <div class="heading">
+        <span class="eyebrow"><?= $student ? 'Student portal' : 'Welcome to MyIntern' ?></span>
         <h1><?= h($title) ?></h1>
         <?php if ($page === 'profile'): ?><p>Keep your contact and programme details up to date.</p>
         <?php elseif ($page === 'eligibility'): ?><p>Mark passed courses and attach your latest academic transcript.</p>

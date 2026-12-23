@@ -1,11 +1,13 @@
 <?php defined('MYINTERN') || exit; ?>
-<form class="filters" method="get" id="directory" role="search">
+<form class="filters panel pad" method="get" id="directory" role="search">
     <input type="hidden" name="page" value="companies">
-    <label class="query"><span class="sr">Search companies</span>
-        <?= icon('search') ?>
-        <input name="q" type="search" maxlength="100" placeholder="Company, city or role" value="<?= h($term) ?>">
+    <label>Search companies
+        <span class="query">
+            <?= icon('search') ?>
+            <input name="q" type="search" maxlength="100" placeholder="Company, city or role" value="<?= h($term) ?>">
+        </span>
     </label>
-    <label><span class="sr">State</span>
+    <label>State
         <select name="state">
             <option value="">All states</option>
             <?php foreach ($states as $item): ?>
@@ -13,7 +15,7 @@
             <?php endforeach; ?>
         </select>
     </label>
-    <label><span class="sr">Training area</span>
+    <label>Training area
         <select name="area">
             <option value="">All training areas</option>
             <?php foreach ($areas as $item): ?>
@@ -21,7 +23,7 @@
             <?php endforeach; ?>
         </select>
     </label>
-    <button type="submit">Search</button>
+    <button type="submit"><?= icon('search') ?> Search</button>
 </form>
 <div class="result-head row">
     <strong id="count" role="status"><?= $count ?> <?= $count === 1 ? 'opportunity' : 'opportunities' ?></strong>

@@ -30,7 +30,7 @@ foreach ($groups as $roles):
                 <small><?= (int) $role['openings'] ?> <?= $role['openings'] == 1 ? 'opening' : 'openings' ?></small>
                 <div class="tags"><span><?= h($role['area']) ?></span><span><?= h($role['work_mode']) ?></span></div>
             </div>
-            <a class="btn light" href="?page=placement&amp;opportunity=<?= (int) $role['id'] ?>" aria-label="Select <?= h($role['title']) ?> at <?= h($row['name']) ?>">Select <?= icon('arrow') ?></a>
+            <a class="btn light" href="?page=placement&amp;opportunity=<?= (int) $role['id'] ?>" aria-label="Select <?= h($role['title']) ?> at <?= h($row['name']) ?>">Select role <?= icon('arrow') ?></a>
         </div>
         <?php endforeach; ?>
     </article>
