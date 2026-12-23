@@ -114,10 +114,13 @@ CREATE TABLE `placements` (
 CREATE TABLE `documents` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `student_id` int(10) unsigned NOT NULL,
-  `kind` enum('transcript','letter') NOT NULL,
+  `kind` enum('transcript','letter','form','report','other') NOT NULL,
   `filename` varchar(150) NOT NULL,
   `byte_count` int(10) unsigned NOT NULL,
   `uploaded_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `status` enum('Uploaded','Verified','Rejected') NOT NULL DEFAULT 'Uploaded',
+  `remark` varchar(255) DEFAULT NULL,
+  `reviewed_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `student_id` (`student_id`,`kind`),
   CONSTRAINT `documents_ibfk_1` FOREIGN KEY (`student_id`) REFERENCES `students` (`id`) ON DELETE CASCADE

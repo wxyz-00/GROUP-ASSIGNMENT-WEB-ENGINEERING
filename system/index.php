@@ -25,7 +25,7 @@ try {
         'login' => ['GET', 'POST'], 'register' => ['GET', 'POST'], 'logout' => ['POST'],
         'profile' => ['GET', 'POST'], 'eligibility' => ['GET', 'POST'],
         'companies' => ['GET'], 'search' => ['GET'], 'placement' => ['GET', 'POST'],
-        'download' => ['GET'],
+        'download' => ['GET'], 'documents' => ['GET', 'POST'],
     ];
     if (!isset($methods[$page])) {
         problem(404, 'This page does not exist.');
@@ -67,6 +67,7 @@ try {
         'companies', 'search' => (new CompanyController($companies))->directory($page === 'search'),
         'placement' => (new PlacementController($placements, $companies, $eligibility, $files))->edit($id),
         'download' => PdfController::download($files, $id),
+        'documents' => (new DocumentController($files))->edit($id),
     };
 } catch (Throwable $e) {
     error_log('MyIntern ' . get_class($e) . ' ' . $e->getCode() . ' in ' . basename($e->getFile()) . ':' . $e->getLine());

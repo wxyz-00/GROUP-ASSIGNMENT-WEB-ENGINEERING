@@ -16,7 +16,7 @@
     <div class="wrap bar">
         <a class="brand" href="?page=profile"><img alt="MyIntern" src="assets/myintern-logo.png">MyIntern</a>
         <nav aria-label="Student portal">
-            <?php foreach (['profile'=>'Profile', 'eligibility'=>'Eligibility', 'companies'=>'Companies', 'placement'=>'Placement'] as $key => $text): ?>
+            <?php foreach (['profile'=>'Profile', 'eligibility'=>'Eligibility', 'companies'=>'Companies', 'placement'=>'Placement', 'documents'=>'Documents'] as $key => $text): ?>
                 <a href="?page=<?= $key ?>" <?= $page === $key ? 'aria-current="page"' : '' ?>><?= icon($key) ?><?= $text ?></a>
             <?php endforeach; ?>
         </nav>
@@ -44,6 +44,7 @@
         <?php elseif ($page === 'eligibility'): ?><p>Mark passed courses and attach your latest academic transcript.</p>
         <?php elseif ($page === 'companies'): ?><p>Find a training provider by location, role or area of study. These are sample listings.</p>
         <?php elseif ($page === 'placement'): ?><p>Use the position and training dates in your company’s offer.</p>
+        <?php elseif ($page === 'documents'): ?><p>Keep all your industrial training PDFs in one place and track their status.</p>
         <?php elseif ($page === 'register'): ?><p>Register as a student to start your training record.</p>
         <?php elseif ($page === 'login'): ?><p>Access your student training record.</p>
         <?php endif; ?>

@@ -79,7 +79,7 @@ button, .btn, a, input, select { -webkit-tap-highlight-color: transparent; }
 .brand:hover { text-decoration: none; }
 .brand img { width: 91px; height: auto; object-fit: contain; }
 nav {
-    position: fixed; z-index: 5; inset: auto 0 0; display: grid; grid-template-columns: repeat(4, 1fr);
+    position: fixed; z-index: 5; inset: auto 0 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr);
     background: white; border-top: 1px solid var(--line);
     padding-bottom: env(safe-area-inset-bottom);
 }
@@ -220,6 +220,25 @@ progress::-webkit-progress-value { background: var(--accent); border-radius: .5r
 .empty { text-align: center; }
 .empty p { margin: .75rem 0; }
 
+/* Module 5: Document management */
+.doc h2 { display: flex; align-items: center; gap: .45rem; }
+.doc h2 .icon { color: var(--accent); }
+.doc .saved-file, .doc .attention, .doc .verified { margin-top: .9rem; }
+.doc .attention { display: flex; gap: .5rem; align-items: flex-start; font-size: .9rem; }
+.doc .verified { color: #245c38; font-size: .9rem; gap: .4rem; }
+.doc-upload { display: grid; grid-template-columns: minmax(0, 1fr); gap: .7rem; margin-top: .9rem; }
+.doc-upload .picker { margin-top: 0; }
+.doc .hint { margin-top: .5rem; }
+.doc .remove { margin-top: .6rem; padding-inline: 0; }
+.doc .manage { display: inline-flex; gap: .4rem; align-items: center; margin-top: 1rem; }
+.status-missing { color: var(--muted); background: #eef1f3; }
+.status-uploaded { color: #64460b; background: #fff2d7; }
+.status-verified { color: #245c38; background: #d9f2d6; }
+.status-rejected { color: var(--red); background: #ffede5; }
+
+@media (min-width: 520px) {
+    .doc-upload { grid-template-columns: minmax(0, 1fr) auto; align-items: stretch; }
+}
 @media (min-width: 520px) {
     .fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .session .avatar { display: grid; }

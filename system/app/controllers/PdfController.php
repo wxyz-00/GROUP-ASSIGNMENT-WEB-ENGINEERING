@@ -35,7 +35,7 @@ final class PdfController
     public static function download(Document $files, int $student): never
     {
         $kind = field('kind', $_GET);
-        if (!in_array($kind, ['transcript', 'letter'], true)) {
+        if (!Document::isKind($kind)) {
             problem(404, 'Unknown document type.');
         }
         $data = $files->read($student, $kind);
