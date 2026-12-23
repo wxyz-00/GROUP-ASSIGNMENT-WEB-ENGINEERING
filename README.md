@@ -8,6 +8,7 @@
 | 2 | [Member 2 Full Name] | [BIxxxxxxxx] | [@username2](https://github.com/username2) | [Module 6: Weekly Logbook] |
 | 3 | [Member 3 Full Name] | [BIxxxxxxxx] | [@username3](https://github.com/username3) | [Module 7: Supervisor Review & Feedback] |
 | 4 | Ana Amyzah Binti Paul | [BI24110363] | [@wxyz-00](https://github.com/wxyz-00) | [Module 8: Student Dashboard & Progress Monitoring] |
+| 5 | DK NUFAH HIDANAH BT PG MAZLAN| [BIxxxxxxxx] | [@username3](https://github.com/username3) | [Improve & integrate Module 1-4] |
 
 # Industrial Training Portal (KK34703 – Project 2)
 
