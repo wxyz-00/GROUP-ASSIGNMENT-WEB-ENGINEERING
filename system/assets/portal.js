@@ -1,20 +1,58 @@
 'use strict';
 
-// Prevent a form from being submitted twice.
 for (const form of document.querySelectorAll('form[method="post"]')) {
+    let disabledButtons = [];
     form.addEventListener('submit', event => {
-        if (form.dataset.sending) event.preventDefault();
-        else form.dataset.sending = 'yes';
+        if (form.dataset.sending) {
+            event.preventDefault();
+            return;
+        }
+        if (form.dataset.confirm && !window.confirm(form.dataset.confirm)) {
+            event.preventDefault();
+            return;
+        }
+        form.dataset.sending = 'yes';
+        form.setAttribute('aria-busy', 'true');
+        const status = document.createElement('p');
+        status.className = 'submission-status';
+        status.setAttribute('role', 'status');
+        status.textContent = 'Submitting, please wait...';
+        form.append(status);
+        // Keep the clicked button enabled until its name and value are submitted.
+        setTimeout(() => {
+            disabledButtons = [...form.querySelectorAll('button[type="submit"], button:not([type])')]
+                .filter(button => !button.disabled);
+            disabledButtons.forEach(button => { button.disabled = true; });
+        }, 0);
     });
-    window.addEventListener('pageshow', () => { delete form.dataset.sending; });
+    window.addEventListener('pageshow', () => {
+        delete form.dataset.sending;
+        form.removeAttribute('aria-busy');
+        form.querySelector('.submission-status')?.remove();
+        disabledButtons.forEach(button => { button.disabled = false; });
+        disabledButtons = [];
+    });
 }
 
-// Show the selected file name.
 for (const input of document.querySelectorAll('.picker input')) {
     const caption = input.parentElement.querySelector('[data-filename]');
+    const container = input.closest('.upload, .doc');
+    const feedback = container?.querySelector('.file-feedback');
     const original = caption.textContent;
     input.addEventListener('change', () => {
-        caption.textContent = input.files[0]?.name || original;
+        const file = input.files[0];
+        let error = '';
+        if (file && !file.name.toLowerCase().endsWith('.pdf')) {
+            error = 'Choose a PDF file.';
+        } else if (file && (file.size === 0 || file.size > 5 * 1024 * 1024)) {
+            error = 'Choose a non-empty PDF no larger than 5 MB.';
+        }
+        input.setCustomValidity(error);
+        caption.textContent = file?.name || original;
+        if (feedback) {
+            feedback.textContent = error || (file ? 'File selected. Submit the form to upload it.' : '');
+            feedback.classList.toggle('file-error', Boolean(error));
+        }
     });
 }
 
@@ -26,7 +64,7 @@ if (checklist) {
     const refresh = () => {
         const selected = checks.filter(box => box.checked);
         const total = selected.reduce((sum, box) => sum + Number(box.dataset.credits), 0);
-        document.querySelector('#checked').textContent = selected.length + ' of ' + checks.length;
+        document.querySelector('#checked').textContent = selected.length + ' of ' + checks.length + ' selected';
         document.querySelector('#credits').textContent = total;
         meter.value = total;
         status.textContent = 'Unsaved';
@@ -44,6 +82,15 @@ const offer = document.querySelector('#offer');
 if (offer) {
     const company = offer.elements.company_id;
     const warning = offer.querySelector('[data-employer]');
+    const start = offer.elements.start_date;
+    const end = offer.elements.end_date;
+    const checkDates = () => {
+        end.setCustomValidity(start.value && end.value && end.value <= start.value
+            ? 'The end date must be after the start date.' : '');
+    };
+    start.addEventListener('input', checkDates);
+    end.addEventListener('input', checkDates);
+    checkDates();
     const checkEmployer = () => {
         if (!warning) return;
         const changed = company.value !== warning.dataset.employer;
@@ -52,6 +99,18 @@ if (offer) {
     };
     company.addEventListener('change', checkEmployer);
     checkEmployer();
+}
+
+const registration = document.querySelector('form[action="?page=register"]');
+if (registration) {
+    const password = registration.elements.password;
+    const repeat = registration.elements.repeat_password;
+    const checkPasswords = () => {
+        repeat.setCustomValidity(repeat.value && password.value !== repeat.value
+            ? 'The passwords do not match.' : '');
+    };
+    password.addEventListener('input', checkPasswords);
+    repeat.addEventListener('input', checkPasswords);
 }
 
 const directory = document.querySelector('#directory');

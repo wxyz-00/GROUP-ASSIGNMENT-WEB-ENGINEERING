@@ -43,10 +43,11 @@ $pages = ['eligibility' => 'Eligibility', 'placement' => 'Placement'];
                         <button type="submit" name="action" value="upload"><?= icon('upload') ?> Upload</button>
                     </form>
                     <p class="hint">PDF only, up to 5 MB. A new upload replaces the saved copy and resets its status.</p>
+                    <small class="file-feedback" role="status" aria-live="polite"></small>
                     <?php if ($file): ?>
                         <details class="remove">
                             <summary>Delete this document</summary>
-                            <form method="post" action="?page=documents" class="stack">
+                            <form method="post" action="?page=documents" class="stack" data-confirm="Delete this saved document? This cannot be undone.">
                                 <?= csrf() ?>
                                 <input type="hidden" name="kind" value="<?= h($kind) ?>">
                                 <label><input type="checkbox" name="agree" value="yes" required> Delete my saved <?= h(strtolower($doc['label'])) ?>. This cannot be undone.</label>

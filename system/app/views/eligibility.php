@@ -10,7 +10,7 @@ foreach ($review['courses'] as $course) {
     <section class="panel pad">
         <div class="row">
             <h2>Course checklist</h2>
-            <span class="tag" id="checked"><?= count($selected) ?> of <?= count($review['courses']) ?></span>
+            <span class="tag" id="checked"><?= count($selected) ?> of <?= count($review['courses']) ?> selected</span>
         </div>
         <p class="hint">Tick a grouped item only when you have passed all courses it covers.</p>
         <a class="jump" href="#evidence">Jump to credits and transcript</a>
@@ -35,13 +35,13 @@ foreach ($review['courses'] as $course) {
                     <h2>Credit hours</h2>
                     <span class="tag <?= $review['ready'] ? 'green' : '' ?>" id="readiness"><?= $review['ready'] ? 'Ready for review' : 'In progress' ?></span>
                 </div>
-                <p class="number"><strong id="credits"><?= $review['earned'] ?></strong> / <?= $review['target'] ?></p>
+                <p class="number"><strong id="credits"><?= $review['earned'] ?></strong> / <?= $review['target'] ?> <span>credits</span></p>
                 <progress aria-label="Credit hours" value="<?= $review['earned'] ?>" max="<?= $review['target'] ?>"></progress>
                 <small id="preview" role="status"><?= $review['ready'] ? 'Checklist and transcript saved.' : 'Complete the checklist and upload a PDF.' ?></small>
             </div>
             <?php fileControl('transcript', $review['transcript']); ?>
             <?php if ($confirmed): ?><p class="hint">Saving an incomplete checklist returns your confirmed placement to draft.</p><?php endif; ?>
-            <button>Save progress</button>
+            <button type="submit"><?= icon('check') ?> Save progress</button>
             <a class="next" href="?page=companies">Explore companies <?= icon('arrow') ?></a>
         </section>
         <p class="reference">This practice checklist uses the <a href="https://www.ums.edu.my/fki/media/attachments/2023/09/08/bli01---industrial-training-placement-choices.pdf#page=10" target="_blank" rel="noopener noreferrer">2022/23 BLI01</a> credit groups and sample Software Engineering courses. Check your cohort’s rules with your supervisor.</p>

@@ -61,6 +61,7 @@ function fileControl(string $kind, array|false $file): void
             <span data-filename><?= $file ? 'Replace PDF' : 'Choose PDF' ?></span>
             <input type="file" name="<?= h($kind) ?>" accept=".pdf,application/pdf" aria-label="<?= h($label) ?>">
         </label>
+        <small class="file-feedback" role="status" aria-live="polite"></small>
     </section>
     <?php
 }

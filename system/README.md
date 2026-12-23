@@ -43,6 +43,8 @@ The default connection is for an isolated local lab. A dedicated user with SELEC
 
 The ten employers are fictional. The checklist is a teaching example shared across programmes. Its six group totals come from [BLI01 section C](https://www.ums.edu.my/fki/media/attachments/2023/09/08/bli01---industrial-training-placement-choices.pdf#page=10), which refers to 2022/23. Six illustrative course entries come from the 2021/22 charts on the [FKI Software Engineering page](https://www.ums.edu.my/fki/index.php/what-we-offer/undergraduate/uh6481001). Other credits are grouped. These sources describe different sessions. Replace the courses rows with a verified cohort checklist before institutional use. The score is a self-check. Confirmation records the student's submission only.
 
+The interface shows selected file names and reminds students to submit the form to upload them. JavaScript also provides immediate feedback for file size and extension, matching passwords and placement dates; the existing server-side validation remains authoritative. Deleting a placement or a document requires the existing confirmation checkbox and, when JavaScript is available, an additional confirmation prompt.
+
 ## How the application is organised
 
 | Path | Responsibility |
