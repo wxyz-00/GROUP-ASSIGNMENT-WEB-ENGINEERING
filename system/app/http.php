@@ -12,18 +12,20 @@ function post(): bool
     return $_SERVER['REQUEST_METHOD'] === 'POST';
 }
 
-function redirect(string $page, string $message = ''): never
+function redirect(string $page, string $message = '', array $query = []): never
 {
     if ($message !== '') {
         $_SESSION['notice'] = $message;
     }
-    header('Location: index.php?page=' . rawurlencode($page), true, 303);
+    // $query adds extra parameters, for example ['student' => 5] on the supervisor review page.
+    header('Location: index.php?' . http_build_query(['page' => $page] + $query), true, 303);
     exit;
 }
 
 function view(string $page, string $title, array $data = []): void
 {
     $student = $_SESSION['profile'] ?? null;
+    $staffMember = $_SESSION['staff_profile'] ?? null; // Module 7: signed-in supervisor
     $notice = $_SESSION['notice'] ?? '';
     unset($_SESSION['notice']);
     extract($data, EXTR_SKIP);
