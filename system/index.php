@@ -27,7 +27,8 @@ try {
         'profile' => ['GET', 'POST'], 'eligibility' => ['GET', 'POST'],
         'companies' => ['GET'], 'search' => ['GET'], 'placement' => ['GET', 'POST'],
         'download' => ['GET'], 'documents' => ['GET', 'POST'],
-        'feedback' => ['GET'], 'supervisor' => ['GET'], 'review' => ['GET', 'POST'], 'review-file' => ['GET'],
+        'feedback' => ['GET'], 'logbook' => ['GET', 'POST'],
+        'supervisor' => ['GET'], 'review' => ['GET', 'POST'], 'review-file' => ['GET'],
     ];
     // Module 7: pages only staff may open. Every other signed-in page is for students only.
     $staffPages = ['supervisor', 'review', 'review-file'];
@@ -80,7 +81,8 @@ try {
     $eligibility = new Eligibility($db, $files);
     $placements = new Placement($db, $files, $eligibility);
     $feedback = new Feedback($db);
-    $supervisor = new SupervisorController($staff, $feedback, $eligibility, $placements, $files);
+    $logbook = new Logbook($db);
+    $supervisor = new SupervisorController($staff, $feedback, $eligibility, $placements, $files, $logbook);
     match ($page) {
         'register', 'profile' => $profile->edit($id),
         'login' => $profile->login(),
@@ -91,6 +93,7 @@ try {
         'download' => PdfController::download($files, $id),
         'documents' => (new DocumentController($files))->edit($id),
         'feedback' => (new FeedbackController($staff, $feedback, $files))->inbox($id),
+        'logbook' => (new LogbookController($logbook))->edit($id),
         'supervisor' => $supervisor->home($staffId),
         'review' => $supervisor->review($staffId),
         'review-file' => $supervisor->file($staffId),

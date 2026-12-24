@@ -26,6 +26,7 @@ function icon(string $symbol): string
         'companies' => '<path d="M2 21h20M4 21V4l10-2v19m0-12h6v12M8 7h2M8 11h2M8 15h2m7-2h.2M17 17h.2"/>',
         'placement' => '<rect x="2" y="7" width="20" height="14" rx="3"/><path d="M8 7V5q0-2 2-2h4q2 0 2 2v2M2 12q10 5 20 0M12 13v3"/>',
         'documents' => '<path d="M8 3h7l5 5v11H8z"/><path d="M15 3v5h5M4 7v14h11"/>',
+        'logbook' => '<path d="M2 5q6-3 10 0 4-3 10 0v15q-6-3-10 0-4-3-10 0zM12 5v15"/>',
         'supervisor' => '<circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1q0-4.5 7-4.5t7 4.5v1zM15.5 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8q4 .9 4 4.2v1h-3"/>',
         'feedback' => '<path d="M4 4h16v12H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
         'logout' => '<path d="M10 4H4v16h6m-1-8h12m-5-5 5 5-5 5"/>',

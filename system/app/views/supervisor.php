@@ -30,6 +30,9 @@
                         <?php if ($row['pending']): ?>
                             <small class="waiting"><?= icon('documents') ?> <?= (int) $row['pending'] ?> <?= $row['pending'] == 1 ? 'document' : 'documents' ?> waiting for review</small>
                         <?php endif; ?>
+                        <?php if ($row['logbooks_pending']): ?>
+                            <small class="waiting"><?= icon('book') ?> <?= (int) $row['logbooks_pending'] ?> <?= $row['logbooks_pending'] == 1 ? 'logbook' : 'logbooks' ?> awaiting review</small>
+                        <?php endif; ?>
                     </div>
                     <a class="btn" href="?page=review&amp;student=<?= (int) $row['id'] ?>" aria-label="Review <?= h($row['full_name']) ?>">Review <?= icon('arrow') ?></a>
                 </div>
@@ -53,6 +56,7 @@
                 <li><?= icon('clock') ?><span><?= $counts['Draft'] ?> placement <?= $counts['Draft'] === 1 ? 'draft' : 'drafts' ?></span></li>
                 <li><?= icon('info') ?><span><?= $counts['none'] ?> without a placement</span></li>
                 <li><?= icon('documents') ?><span><?= $counts['pending'] ?> <?= $counts['pending'] === 1 ? 'document' : 'documents' ?> waiting for review</span></li>
+                <li><?= icon('book') ?><span><?= $counts['logbooks_pending'] ?> <?= $counts['logbooks_pending'] === 1 ? 'logbook' : 'logbooks' ?> awaiting review</span></li>
             </ul>
         </section>
         <p class="reference">Signed in as <?= h($staffMember['full_name']) ?> (<?= h($staffMember['staff_no']) ?>). Demo supervisor accounts are fictional.</p>

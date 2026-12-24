@@ -6,7 +6,7 @@ $isStaff = !$student && $staffMember;
 $portal = $isStaff ? 'Supervisor portal' : 'Student portal';
 $links = $isStaff
     ? ['supervisor' => 'My students']
-    : ['profile'=>'Profile', 'eligibility'=>'Eligibility', 'companies'=>'Companies', 'placement'=>'Placement', 'documents'=>'Documents', 'feedback'=>'Feedback'];
+    : ['profile'=>'Profile', 'eligibility'=>'Eligibility', 'companies'=>'Companies', 'placement'=>'Placement', 'documents'=>'Documents', 'logbook'=>'Weekly logbook', 'feedback'=>'Feedback'];
 $current = $page === 'review' ? 'supervisor' : $page; // a student's review page belongs to My students
 ?>
 <!doctype html>
@@ -56,9 +56,10 @@ $current = $page === 'review' ? 'supervisor' : $page; // a student's review page
         <?php elseif ($page === 'companies'): ?><p>Find a training provider by location, role or area of study. These are sample listings.</p>
         <?php elseif ($page === 'placement'): ?><p>Use the position and training dates in your company’s offer.</p>
         <?php elseif ($page === 'documents'): ?><p>Keep all your industrial training PDFs in one place and track their status.</p>
+        <?php elseif ($page === 'logbook'): ?><p>Record your weekly activities, learning outcomes, challenges and training progress.</p>
         <?php elseif ($page === 'feedback'): ?><p>Comments from your academic supervisor on your industrial training.</p>
         <?php elseif ($page === 'supervisor'): ?><p>Students assigned to you for industrial training supervision.</p>
-        <?php elseif ($page === 'review'): ?><p>Review this student's placement, eligibility and documents, and leave feedback.</p>
+        <?php elseif ($page === 'review'): ?><p>Review this student's placement, eligibility, documents and weekly logbook, and leave feedback.</p>
         <?php elseif ($page === 'register'): ?><p>Register as a student to start your training record.</p>
         <?php elseif ($page === 'login'): ?><p>Students and academic supervisors sign in here.</p>
         <?php endif; ?>

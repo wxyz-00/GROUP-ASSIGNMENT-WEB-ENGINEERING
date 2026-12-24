@@ -87,6 +87,55 @@ $status = $placement['status'] ?? 'No placement';
             <?php endforeach; ?>
         </section>
 
+        <section class="panel pad stack" id="logbook">
+            <div class="row">
+                <h2 class="titled"><?= icon('book') ?> Weekly logbook</h2>
+                <span class="tag"><?= count($logbooks) ?> <?= count($logbooks) === 1 ? 'entry' : 'entries' ?></span>
+            </div>
+            <?php if (!$logbooks): ?>
+                <p class="hint">The student has not submitted any weekly logbook entries.</p>
+            <?php endif; ?>
+            <?php foreach ($logbooks as $entry): ?>
+                <?php $stateClass = $entry['status'] === 'Approved' ? 'green' : ($entry['status'] === 'Draft' ? 'status-missing' : 'status-uploaded'); ?>
+                <article class="log-entry">
+                    <div class="row">
+                        <h3>Week <?= (int) $entry['week_number'] ?></h3>
+                        <span class="tag <?= $stateClass ?>"><?= h($entry['status']) ?></span>
+                    </div>
+                    <?php if ($entry['log_date']): ?><small><?= date('d M Y', strtotime($entry['log_date'])) ?></small><?php endif; ?>
+                    <div><strong>Tasks and activities</strong><p><?= nl2br(h($entry['task_description'])) ?></p></div>
+                    <div><strong>Learning outcomes</strong><p><?= nl2br(h($entry['learning_outcomes'])) ?></p></div>
+                    <?php if ($entry['challenges']): ?><div><strong>Challenges</strong><p><?= nl2br(h($entry['challenges'])) ?></p></div><?php endif; ?>
+                    <div><strong>Progress and next steps</strong><p><?= nl2br(h($entry['progress'])) ?></p></div>
+                    <?php if ($entry['supervisor_comment']): ?>
+                        <div class="logbook-comment">
+                            <strong>Supervisor comment</strong>
+                            <p><?= nl2br(h($entry['supervisor_comment'])) ?></p>
+                            <?php if ($entry['reviewed_at']): ?><small>Reviewed <?= date('d M Y, g:i A', strtotime($entry['reviewed_at'])) ?></small><?php endif; ?>
+                        </div>
+                    <?php endif; ?>
+                    <?php if ($entry['status'] === 'Submitted'): ?>
+                        <form method="post" action="?page=review&amp;student=<?= $sid ?>" class="review-form">
+                            <?= csrf() ?>
+                            <input type="hidden" name="entry" value="<?= (int) $entry['id'] ?>">
+                            <label>Review comment
+                                <textarea name="review_comment" rows="3" minlength="2" maxlength="1000" required></textarea>
+                            </label>
+                            <div class="actions">
+                                <input type="hidden" name="action" value="review_logbook">
+                                <button type="submit" name="status" value="Reviewed" class="light">
+                                    <?= icon('check') ?> Mark reviewed
+                                </button>
+                                <button type="submit" name="status" value="Approved">
+                                    Approve
+                                </button>
+                            </div>
+                        </form>
+                    <?php endif; ?>
+                </article>
+            <?php endforeach; ?>
+        </section>
+
         <section class="panel pad stack" id="history" aria-label="Feedback history">
             <div class="row">
                 <h2 class="titled"><?= icon('feedback') ?> Feedback history</h2>

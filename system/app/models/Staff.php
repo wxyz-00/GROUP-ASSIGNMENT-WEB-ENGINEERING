@@ -68,7 +68,8 @@ final class Staff
         return $this->db->run(
             "SELECT st.id, st.full_name, st.matric, st.email, st.programme, st.semester, v.assigned_at,
                     p.status AS placement, p.position, c.name AS company,
-                    (SELECT COUNT(*) FROM documents d WHERE d.student_id = st.id AND d.status = 'Uploaded') AS pending
+                   (SELECT COUNT(*) FROM documents d WHERE d.student_id = st.id AND d.status = 'Uploaded') AS pending,
+                   (SELECT COUNT(*) FROM logbook l WHERE l.student_id = st.id AND l.status = 'Submitted') AS logbooks_pending
              FROM supervision v
              JOIN students st ON st.id = v.student_id
              LEFT JOIN placements p ON p.student_id = st.id
