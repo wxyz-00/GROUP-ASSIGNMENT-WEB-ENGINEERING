@@ -6,7 +6,7 @@
 |---|------|---------------|-----------------|---------------------------|
 | 1 | AJWAIZZA NAJWA ALWANI BINTI EL JUMAIDIL | BI24110312 | [@ajwaizza](https://github.com/ajwaizza) | [Module 5: Document Management / Project Lead] |
 | 2 | [Member 2 Full Name] | [BIxxxxxxxx] | [@username2](https://github.com/username2) | [Module 6: Weekly Logbook] |
-| 3 | [Member 3 Full Name] | [BIxxxxxxxx] | [@username3](https://github.com/username3) | [Module 7: Supervisor Review & Feedback] |
+| 3 | ERNIZA EVIEYANNIE BINTI SUDIMAN | BI24110043 | [@neezoh](https://github.com/neezoh) | [Module 7: Supervisor Review & Feedback] |
 | 4 | Ana Amyzah Binti Paul | [BI24110363] | [@wxyz-00](https://github.com/wxyz-00) | [Module 8: Student Dashboard & Progress Monitoring] |
 | 5 | DK NUFAH HIDANAH BT PG MAZLAN| [BIxxxxxxxx] | [@nufahmazlan](https://github.com/nufahmazlan) | [Module 1-4: Improve and integrate UI/UX] |
 
@@ -76,3 +76,22 @@ GROUP-ASSIGNMENT-WEB-ENGINEERING/
 ├── system/                 # Web application source code
 ├── report.pdf              # Group project report (cover, architecture, DB, screenshots)
 └── README.md               # Project documentation
+```
+
+---
+
+## Module 7: Supervisor Review & Feedback
+- **Already imported `database.sql` before Module 7?** Run `database/module7_update.sql` in phpMyAdmin (SQL tab). It adds the `staff`, `supervision` and `feedback` tables and keeps your existing data. It is safe to run again. Without it, login fails with a database error.
+- Supervisors sign in on the normal login page and land on **My students**. Students and supervisors cannot open each other's pages (HTTP 403).
+- Students are assigned automatically to the supervisor with the fewest students when they register or sign in.
+- **Review** opens one student's placement, eligibility checklist and documents. The supervisor can download each PDF and **verify** or **reject** it. A rejection needs a reason, which the student sees on their Documents page.
+- **Give feedback** leaves a comment tagged General, Eligibility, Placement, Documents or Logbook. Students read it on their new **Feedback** page, along with their supervisor's contact details.
+- A supervisor can only open students assigned to them. Any other student ID returns 404.
+- Fictional demo accounts (password `Supervisor@2026`): `hana.sv@myintern.test`, `faizal.sv@myintern.test`
+
+| Page | Method | Who | Purpose |
+| --- | --- | --- | --- |
+| supervisor | GET | Supervisor | List of assigned students, with documents waiting for review |
+| review | GET, POST | Supervisor | `student` ID in the URL. POST accepts `verify` or `reject` (kind, document, remark) and `feedback` (topic, comment) |
+| review-file | GET | Supervisor | Download an assigned student's PDF by `student` and `kind` |
+| feedback | GET | Student | Supervisor details and feedback, newest first |
