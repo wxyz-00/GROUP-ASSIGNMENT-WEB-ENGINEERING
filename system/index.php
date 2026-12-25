@@ -20,13 +20,18 @@ foreach (['models', 'controllers'] as $folder) {
 
 try {
     startSession();
-    $page = field('page', $_GET) ?: (isset($_SESSION['id']) ? 'profile' : 'login');
+    $page = field('page', $_GET)
+        ?: (isset($_SESSION['id']) ? 'profile' : (isset($_SESSION['staff']) ? 'supervisor' : 'login'));
     $methods = [
         'login' => ['GET', 'POST'], 'register' => ['GET', 'POST'], 'logout' => ['POST'],
         'profile' => ['GET', 'POST'], 'eligibility' => ['GET', 'POST'],
         'companies' => ['GET'], 'search' => ['GET'], 'placement' => ['GET', 'POST'],
         'download' => ['GET'], 'documents' => ['GET', 'POST'],
+        'feedback' => ['GET'], 'logbook' => ['GET', 'POST'],
+        'supervisor' => ['GET'], 'review' => ['GET', 'POST'], 'review-file' => ['GET'],
     ];
+    // Module 7: pages only staff may open. Every other signed-in page is for students only.
+    $staffPages = ['supervisor', 'review', 'review-file'];
     if (!isset($methods[$page])) {
         problem(404, 'This page does not exist.');
     }
@@ -37,8 +42,10 @@ try {
 
     $db = new Database();
     $students = new Student($db);
-    $profile = new ProfileController($students);
+    $staff = new Staff($db);
+    $profile = new ProfileController($students, $staff);
     $id = $_SESSION['id'] ?? null;
+    $staffId = $_SESSION['staff'] ?? null;
     $public = in_array($page, ['login', 'register'], true);
     if ($id !== null) {
         $_SESSION['profile'] = $students->profile($id);
@@ -48,8 +55,22 @@ try {
         if ($public) {
             redirect('profile');
         }
+        if (in_array($page, $staffPages, true)) {
+            problem(403, 'This page is only for academic supervisors.');
+        }
+    } elseif ($staffId !== null) {
+        $_SESSION['staff_profile'] = $staff->profile($staffId);
+        if (!$_SESSION['staff_profile']) {
+            $profile->logout();
+        }
+        if ($public) {
+            redirect('supervisor');
+        }
+        if (!in_array($page, [...$staffPages, 'logout'], true)) {
+            problem(403, 'This page is only for students. Supervisors can use My students.');
+        }
     } elseif (!$public) {
-        if (in_array($page, ['search', 'download'], true)) {
+        if (in_array($page, ['search', 'download', 'review-file'], true)) {
             problem(401, 'Sign in to continue.');
         }
         redirect('login', 'Sign in to access your training record.');
@@ -59,6 +80,9 @@ try {
     $companies = new Company($db);
     $eligibility = new Eligibility($db, $files);
     $placements = new Placement($db, $files, $eligibility);
+    $feedback = new Feedback($db);
+    $logbook = new Logbook($db);
+    $supervisor = new SupervisorController($staff, $feedback, $eligibility, $placements, $files, $logbook);
     match ($page) {
         'register', 'profile' => $profile->edit($id),
         'login' => $profile->login(),
@@ -68,6 +92,11 @@ try {
         'placement' => (new PlacementController($placements, $companies, $eligibility, $files))->edit($id),
         'download' => PdfController::download($files, $id),
         'documents' => (new DocumentController($files))->edit($id),
+        'feedback' => (new FeedbackController($staff, $feedback, $files))->inbox($id),
+        'logbook' => (new LogbookController($logbook))->edit($id),
+        'supervisor' => $supervisor->home($staffId),
+        'review' => $supervisor->review($staffId),
+        'review-file' => $supervisor->file($staffId),
     };
 } catch (Throwable $e) {
     error_log('MyIntern ' . get_class($e) . ' ' . $e->getCode() . ' in ' . basename($e->getFile()) . ':' . $e->getLine());

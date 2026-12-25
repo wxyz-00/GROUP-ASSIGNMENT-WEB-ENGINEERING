@@ -3,13 +3,22 @@ declare(strict_types=1);
 
 final class ProfileController
 {
-    public function __construct(private Student $students) {}
+    public function __construct(private Student $students, private Staff $staff) {}
 
     private function signIn(int $id, string $message = ''): never
     {
+        $this->staff->assign($id); // Module 7: make sure the student has a supervisor
         session_regenerate_id(true);
         $_SESSION = ['id' => $id];
         redirect('profile', $message);
+    }
+
+    /** Module 7: staff use the same login form but get their own session key. */
+    private function signInStaff(int $id): never
+    {
+        session_regenerate_id(true);
+        $_SESSION = ['staff' => $id];
+        redirect('supervisor');
     }
 
     public function login(): void
@@ -23,10 +32,14 @@ final class ProfileController
                 $error = 'Too many attempts in this session. Wait one minute before trying again.';
             } else {
                 $password = $_POST['password'] ?? '';
-                $id = is_string($password) && strlen($password) <= 72
-                    ? $this->students->authenticate($email, $password) : false;
+                $valid = is_string($password) && strlen($password) <= 72;
+                $id = $valid ? $this->students->authenticate($email, $password) : false;
                 if ($id) {
                     $this->signIn($id);
+                }
+                $staffId = $valid ? $this->staff->authenticate($email, $password) : false;
+                if ($staffId) {
+                    $this->signInStaff($staffId);
                 }
                 $failures[] = time();
                 $_SESSION['attempts'] = $failures;
