@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 /**
  * Module 7 - comments an academic supervisor leaves for a student.
- * 'Logbook' is ready for Module 6 (Weekly Logbook).
+ * Logbook review comments are stored on their individual weekly entries.
  */
 final class Feedback
 {

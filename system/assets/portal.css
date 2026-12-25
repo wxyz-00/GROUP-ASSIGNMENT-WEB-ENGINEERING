@@ -269,6 +269,11 @@ progress::-moz-progress-bar { background: var(--accent); border-radius: .5rem; }
 .review-form { display: grid; gap: .6rem; }
 .review-form label small { display: inline; font-weight: 450; }
 .review-form .actions { justify-content: flex-start; padding-top: 0; }
+.log-entry { display: grid; gap: .8rem; align-content: start; }
+.log-entry p { margin-top: .25rem; white-space: pre-line; overflow-wrap: anywhere; }
+.log-entry > .row h3 { margin: 0; }
+.logbook-comment { padding: .8rem; border-left: 3px solid var(--accent); background: #f5faff; }
+.logbook-edit { width: fit-content; }
 textarea {
     display: block; width: 100%; min-height: 7.5rem; margin-top: .45rem; padding: .65rem .8rem;
     border-radius: 9px; border: 1px solid #bdcad1; background: #fff; resize: vertical;

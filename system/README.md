@@ -19,6 +19,10 @@ C:\xampp\php\php.exe -S 127.0.0.1:8080 -t system
 
 If phpMyAdmin is unavailable, open the XAMPP MySQL client on a fresh server with `C:\xampp\mysql\bin\mysql.exe -u root` and enter `source C:/path/to/database/database.sql` using the actual absolute path. The SQL file includes CREATE DATABASE and USE.
 
+The app uses `myintern_lab` as its single database. The separate `myintern_db` export has incompatible versions of shared tables such as `students`, `companies` and `placements`; do not import it directly into `myintern_lab`. Module 6's logbook is integrated into the app's existing schema in `database/database.sql`.
+
+The assignment hand-in uses one complete export: `database/database.sql`. Import it into a fresh database. For existing installations, `database/module5_update.sql`, `database/module6_update.sql` and `database/module7_update.sql` are optional module migrations; they update the same `myintern_lab` database rather than creating separate databases. Back up existing data before applying migrations.
+
 ## Configuration
 
 The PHP process reads these optional environment variables. Set overrides in PowerShell before starting PHP, for example `$env:MYINTERN_DB_PORT = "3307"`.
@@ -40,6 +44,7 @@ The default connection is for an isolated local lab. A dedicated user with SELEC
 3. Choose Sabah and Web development. The two matching roles belong to Bayu Digital and Tamu Creative. Select a role to open an unsaved placement.
 4. Provide increasing dates. Save a draft, then attach another harmless PDF and confirm. Reopen Placement and download the letter. A new company needs its own letter. Removing the placement leaves the transcript available.
 5. Try a second student in a private window. The new account starts without the first student's progress or files.
+6. Open Weekly logbook, save a draft for a week, edit it, and submit it. Sign in as the assigned academic supervisor, review that student, and mark the entry reviewed or approved with a comment. Sign in as the student again to see the resulting status and comment.
 
 The ten employers are fictional. The checklist is a teaching example shared across programmes. Its six group totals come from [BLI01 section C](https://www.ums.edu.my/fki/media/attachments/2023/09/08/bli01---industrial-training-placement-choices.pdf#page=10), which refers to 2022/23. Six illustrative course entries come from the 2021/22 charts on the [FKI Software Engineering page](https://www.ums.edu.my/fki/index.php/what-we-offer/undergraduate/uh6481001). Other credits are grouped. These sources describe different sessions. Replace the courses rows with a verified cohort checklist before institutional use. The score is a self-check. Confirmation records the student's submission only.
 
@@ -71,6 +76,8 @@ The entry point is `index.php?page=...`. Only login and registration are public.
 | search | GET | Session-protected JSON used by the live search form |
 | placement | GET, POST | Optional opportunity ID on GET. POST accepts draft, confirm or delete and an optional multipart letter |
 | download | GET | Authenticated PDF attachment by kind, either transcript or letter |
+| logbook | GET, POST | Create or edit a weekly draft, then submit it to the assigned academic supervisor for review |
+| review | GET, POST | Also accepts `review_logbook` with an entry ID, status (`Reviewed` or `Approved`) and comment |
 
 For example, `index.php?page=search&state=Sabah&area=Web%20development` returns HTTP 200 and JSON with numeric `count` and the escaped `html` partial. An empty search returns count 0 with an empty-state message. Search and download return 401 after sign-out. A missing document returns 404. This is a session-based HTML application with a small JSON endpoint.
 

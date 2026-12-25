@@ -6,17 +6,18 @@ final class SupervisorController
 {
     public function __construct(
         private Staff $staff, private Feedback $feedback, private Eligibility $eligibility,
-        private Placement $placements, private Document $files
+        private Placement $placements, private Document $files, private Logbook $logbook
     ) {}
 
     /** "My students": every assigned student with their placement. */
     public function home(int $supervisor): void
     {
         $students = $this->staff->students($supervisor);
-        $counts = ['total' => count($students), 'Confirmed' => 0, 'Draft' => 0, 'none' => 0, 'pending' => 0];
+        $counts = ['total' => count($students), 'Confirmed' => 0, 'Draft' => 0, 'none' => 0, 'pending' => 0, 'logbooks_pending' => 0];
         foreach ($students as $row) {
             $counts[$row['placement'] ?? 'none']++;
             $counts['pending'] += (int) $row['pending'];
+            $counts['logbooks_pending'] += (int) $row['logbooks_pending'];
         }
         view('supervisor', 'My students', compact('students', 'counts'));
     }
@@ -37,6 +38,10 @@ final class SupervisorController
                     $this->feedback->add($supervisor, $id, $draft['topic'], $draft['comment']);
                     redirect('review', 'Feedback sent to ' . $trainee['full_name'] . '.', ['student' => $id]);
                 }
+                if ($action === 'review_logbook') {
+                    $this->logbook->review($id, (int) field('entry'), field('status'), field('review_comment'));
+                    redirect('review', 'Logbook entry reviewed.', ['student' => $id]);
+                }
                 if ($action === 'verify' || $action === 'reject') {
                     $label = $this->reviewDocument($id, $action === 'verify' ? 'Verified' : 'Rejected');
                     redirect('review', "$label " . ($action === 'verify' ? 'verified.' : 'rejected. The student can see your reason.'),
@@ -52,8 +57,9 @@ final class SupervisorController
         $documents = $this->files->all($id);
         $summary = $this->files->summary($id);
         $feedback = $this->feedback->forStudent($id);
+        $logbooks = $this->logbook->forStudent($id);
         view('review', $trainee['full_name'],
-            compact('trainee', 'eligibility', 'placement', 'documents', 'summary', 'feedback', 'draft', 'error'));
+            compact('trainee', 'eligibility', 'placement', 'documents', 'summary', 'feedback', 'logbooks', 'draft', 'error'));
     }
 
     /** Download a PDF of an assigned student. */
