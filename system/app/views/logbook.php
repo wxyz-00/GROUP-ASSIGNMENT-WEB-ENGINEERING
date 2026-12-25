@@ -45,7 +45,7 @@
         <?php endif; ?>
         <?php foreach ($entries as $entry): ?>
             <?php $stateClass = $entry['status'] === 'Approved' ? 'green' : ($entry['status'] === 'Draft' ? 'status-missing' : 'status-uploaded'); ?>
-            <article class="panel pad stack log-entry">
+            <article class="panel pad stack log-entry" id="log-<?= (int) $entry['id'] ?>">
                 <div class="row">
                     <h3>Week <?= (int) $entry['week_number'] ?></h3>
                     <span class="tag <?= $stateClass ?>"><?= h($entry['status']) ?></span>

@@ -27,6 +27,11 @@ final class LogbookController
             }
         } else {
             $entry = field('entry', $_GET);
+            // A dashboard reminder may open a new week. Saving still validates the form.
+            $week = field('week', $_GET);
+            if ($entry === '' && ctype_digit($week) && (int) $week >= 1 && (int) $week <= 52) {
+                $values['week_number'] = (string) (int) $week;
+            }
             if ($entry !== '') {
                 $record = ctype_digit($entry) ? $this->logbook->findForStudent($student, (int) $entry) : false;
                 if (!$record) {
@@ -38,6 +43,8 @@ final class LogbookController
                 foreach (array_keys($values) as $field) {
                     $values[$field] = (string) ($record[$field] ?? '');
                 }
+                // The database calls this field id. The edit form posts it as entry.
+                $values['entry'] = (string) $record['id'];
             }
         }
 

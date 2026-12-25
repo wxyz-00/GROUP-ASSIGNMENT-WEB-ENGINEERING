@@ -4,10 +4,13 @@ defined('MYINTERN') || exit;
 $member = $student ?: $staffMember;
 $isStaff = !$student && $staffMember;
 $portal = $isStaff ? 'Supervisor portal' : 'Student portal';
+$primaryLinks = ['dashboard'=>'Dashboard', 'companies'=>'Companies', 'placement'=>'Placement', 'profile'=>'Profile'];
+$secondaryLinks = ['eligibility'=>'Eligibility', 'documents'=>'Documents', 'logbook'=>'Logbook', 'feedback'=>'Feedback'];
 $links = $isStaff
     ? ['supervisor' => 'My students']
-    : ['profile'=>'Profile', 'eligibility'=>'Eligibility', 'companies'=>'Companies', 'placement'=>'Placement', 'documents'=>'Documents', 'logbook'=>'Weekly logbook', 'feedback'=>'Feedback'];
+    : $primaryLinks + $secondaryLinks;
 $current = $page === 'review' ? 'supervisor' : $page; // a student's review page belongs to My students
+$moreActive = !$isStaff && array_key_exists($current, $secondaryLinks);
 ?>
 <!doctype html>
 <html lang="en">
@@ -18,18 +21,40 @@ $current = $page === 'review' ? 'supervisor' : $page; // a student's review page
     <link rel="icon" href="assets/myintern-logo.png" type="image/png">
     <link rel="stylesheet" href="assets/portal.css">
     <script defer src="assets/portal.js"></script>
+    <?php if ($page === 'dashboard'): ?>
+        <link rel="stylesheet" href="assets/dashboard.css">
+        <script defer src="assets/dashboard.js"></script>
+    <?php endif; ?>
 </head>
 <body class="<?= $member ? 'member' : 'guest' ?>">
 <a class="skip" href="#content">Skip to content</a>
 <?php if ($member): ?>
 <header class="top">
     <div class="wrap bar">
-        <a class="brand" href="?page=<?= $isStaff ? 'supervisor' : 'profile' ?>"><img alt="" src="assets/myintern-logo.png"><span>MyIntern<small><?= $portal ?></small></span></a>
-        <nav aria-label="<?= $portal ?>">
+        <a class="brand" href="?page=<?= $isStaff ? 'supervisor' : 'dashboard' ?>"><img alt="" src="assets/myintern-logo.png"><span>MyIntern<small><?= $portal ?></small></span></a>
+        <nav class="<?= $isStaff ? 'staff-nav' : 'student-nav' ?>" aria-label="<?= $portal ?>">
             <?php foreach ($links as $key => $text): ?>
-                <a href="?page=<?= $key ?>" <?= $current === $key ? 'aria-current="page"' : '' ?>><?= icon($key) ?><?= $text ?></a>
+                <a href="?page=<?= $key ?>" <?= isset($secondaryLinks[$key]) ? 'class="student-secondary-link"' : '' ?> <?= $current === $key ? 'aria-current="page"' : '' ?>><?= icon($key) ?><?= $text ?></a>
             <?php endforeach; ?>
+            <?php if (!$isStaff): ?>
+                <button class="student-more-trigger<?= $moreActive ? ' is-active' : '' ?>" type="button" aria-controls="student-more-menu" aria-expanded="false">
+                    <?= icon('more') ?><span>More</span>
+                </button>
+            <?php endif; ?>
         </nav>
+        <?php if (!$isStaff): ?>
+            <dialog class="student-more-menu" id="student-more-menu" aria-labelledby="student-more-title">
+                <div class="student-more-heading">
+                    <h2 id="student-more-title">More</h2>
+                    <button class="student-more-close" type="button">Close</button>
+                </div>
+                <nav class="student-more-links" aria-label="More student pages">
+                    <?php foreach ($secondaryLinks as $key => $text): ?>
+                        <a href="?page=<?= $key ?>" <?= $current === $key ? 'aria-current="page"' : '' ?>><?= icon($key) ?><span><?= $text ?></span></a>
+                    <?php endforeach; ?>
+                </nav>
+            </dialog>
+        <?php endif; ?>
         <div class="session">
             <span class="avatar" title="<?= h($member['full_name']) ?>"><?= h(initials($member['full_name'])) ?></span>
             <form method="post" action="?page=logout">
@@ -48,6 +73,7 @@ $current = $page === 'review' ? 'supervisor' : $page; // a student's review page
         </div>
         <div class="account <?= $page === 'register' ? 'signup' : '' ?>">
     <?php endif; ?>
+    <?php if ($page !== 'dashboard'): ?>
     <div class="heading">
         <span class="eyebrow"><?= $member ? $portal : 'Welcome to MyIntern' ?></span>
         <h1><?= h($title) ?></h1>
@@ -64,6 +90,7 @@ $current = $page === 'review' ? 'supervisor' : $page; // a student's review page
         <?php elseif ($page === 'login'): ?><p>Students and academic supervisors sign in here.</p>
         <?php endif; ?>
     </div>
+    <?php endif; ?>
     <?php if ($notice): ?><p class="notice" role="status"><?= icon('info') ?><?= h($notice) ?></p><?php endif; ?>
     <?php if (!empty($error)): ?><p class="notice error" role="alert"><?= icon('info') ?><?= h($error) ?></p><?php endif; ?>
     <?php require __DIR__ . '/' . $page . '.php'; ?>

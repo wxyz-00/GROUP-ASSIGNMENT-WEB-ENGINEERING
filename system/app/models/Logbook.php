@@ -7,6 +7,16 @@ final class Logbook
 
     public function __construct(private Database $db) {}
 
+    /** Dashboard refreshes only need status and review data, not the full weekly write-up. */
+    public function progressForStudent(int $student): array
+    {
+        return $this->db->run(
+            'SELECT id, week_number, status, supervisor_comment, reviewed_at
+             FROM logbook WHERE student_id = ? ORDER BY week_number DESC, id DESC',
+            [$student]
+        )->fetchAll();
+    }
+
     public function forStudent(int $student): array
     {
         return $this->db->run(

@@ -21,6 +21,10 @@ function initials(string $name): string
 function icon(string $symbol): string
 {
     $paths = [
+        'dashboard' => '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+        'refresh' => '<path d="M21 11a9 9 0 1 0-2 7M21 4v7h-7"/>',
+        'chevron' => '<path d="m6 9 6 6 6-6"/>',
+        'calendar' => '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4m8-4v4"/>',
         'profile' => '<circle cx="12" cy="7" r="4"/><path d="M4 21v-2q0-5 8-5t8 5v2z"/>',
         'eligibility' => '<rect x="5" y="4" width="14" height="18" rx="2"/><rect x="9" y="2" width="6" height="4" rx="1" fill="white"/><path d="m8.5 13 2.5 2.5 5-5"/>',
         'companies' => '<path d="M2 21h20M4 21V4l10-2v19m0-12h6v12M8 7h2M8 11h2M8 15h2m7-2h.2M17 17h.2"/>',
@@ -41,6 +45,7 @@ function icon(string $symbol): string
         'external' => '<path d="M9 5H4v15h15v-6M10 14 21 3m-8 0h8v8"/>',
         'clock' => '<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',
         'info' => '<circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.5"/>',
+        'more' => '<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/>',
     ];
     return '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">' . $paths[$symbol] . '</svg>';
 }

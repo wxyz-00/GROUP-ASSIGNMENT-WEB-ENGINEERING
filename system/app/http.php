@@ -35,7 +35,7 @@ function view(string $page, string $title, array $data = []): void
 function problem(int $code, string $message): never
 {
     http_response_code($code);
-    if (field('page', $_GET) === 'search') {
+    if (in_array(field('page', $_GET), ['search', 'dashboard-live'], true)) {
         header('Content-Type: application/json');
         echo json_encode(['error' => $message]);
     } else {
@@ -59,7 +59,10 @@ function startSession(): void
         $_SESSION = ['notice' => 'Your session expired. Sign in again.'];
         session_regenerate_id(true);
     }
-    $_SESSION['active'] = time();
+    // An automatic dashboard refresh does not count as student activity.
+    if (field('page', $_GET) !== 'dashboard-live') {
+        $_SESSION['active'] = time();
+    }
     $_SESSION['csrf'] ??= bin2hex(random_bytes(32));
     if (post()) {
         if (!$_POST && (int) ($_SERVER['CONTENT_LENGTH'] ?? 0) > 0) {
