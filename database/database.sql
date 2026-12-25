@@ -133,3 +133,75 @@ CREATE TABLE `document_parts` (
   PRIMARY KEY (`document_id`,`part_no`),
   CONSTRAINT `document_parts_ibfk_1` FOREIGN KEY (`document_id`) REFERENCES `documents` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Module 7: staff accounts and supervision
+-- Staff who sign in to the portal. Students stay in their own table.
+-- 'coordinator' is reserved for the Industrial Training Coordinator role.
+CREATE TABLE IF NOT EXISTS `staff` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `staff_no` varchar(24) NOT NULL,
+  `full_name` varchar(100) NOT NULL,
+  `email` varchar(160) NOT NULL,
+  `password_hash` varchar(255) NOT NULL,
+  `role` enum('supervisor','coordinator') NOT NULL DEFAULT 'supervisor',
+  `department` varchar(100) NOT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `staff_no` (`staff_no`),
+  UNIQUE KEY `email` (`email`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Module 6: weekly student logbook with supervisor review.
+CREATE TABLE `logbook` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `student_id` int(10) unsigned NOT NULL,
+  `week_number` tinyint(3) unsigned NOT NULL,
+  `log_date` date DEFAULT NULL,
+  `task_description` text NOT NULL,
+  `learning_outcomes` text NOT NULL,
+  `challenges` text DEFAULT NULL,
+  `progress` text NOT NULL,
+  `status` enum('Draft','Submitted','Reviewed','Approved') NOT NULL DEFAULT 'Draft',
+  `supervisor_comment` varchar(1000) DEFAULT NULL,
+  `submitted_at` timestamp NULL DEFAULT NULL,
+  `reviewed_at` timestamp NULL DEFAULT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+  PRIMARY KEY (`id`),
+  KEY `idx_logbook_student_week` (`student_id`,`week_number`),
+  KEY `idx_logbook_status` (`status`,`student_id`),
+  CONSTRAINT `fk_logbook_student` FOREIGN KEY (`student_id`) REFERENCES `students` (`id`) ON DELETE CASCADE,
+  CONSTRAINT `logbook_week_range` CHECK (`week_number` BETWEEN 1 AND 52)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Each student has exactly one academic supervisor (student_id is the primary key).
+CREATE TABLE IF NOT EXISTS `supervision` (
+  `student_id` int(10) unsigned NOT NULL,
+  `supervisor_id` int(10) unsigned NOT NULL,
+  `assigned_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`student_id`),
+  KEY `supervisor_id` (`supervisor_id`),
+  CONSTRAINT `supervision_ibfk_1` FOREIGN KEY (`student_id`) REFERENCES `students` (`id`) ON DELETE CASCADE,
+  CONSTRAINT `supervision_ibfk_2` FOREIGN KEY (`supervisor_id`) REFERENCES `staff` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Fictional demo supervisors. Password for both: Supervisor@2026
+INSERT IGNORE INTO `staff` (`id`, `staff_no`, `full_name`, `email`, `password_hash`, `role`, `department`) VALUES
+(1, 'FKI-SV01', 'Dr. Hana Lim Mei Ling', 'hana.sv@myintern.test', '$2y$10$onpu5sdm86mKDGio0r4Q1OUH1K6puJF1PiVNG5khQ1xU68Z7j3vZm', 'supervisor', 'Software Engineering'),
+(2, 'FKI-SV02', 'Dr. Faizal Rahman', 'faizal.sv@myintern.test', '$2y$10$onpu5sdm86mKDGio0r4Q1OUH1K6puJF1PiVNG5khQ1xU68Z7j3vZm', 'supervisor', 'Software Engineering');
+
+-- Module 7 step 2: supervisor feedback to a student. Students read it on their Feedback page.
+-- Logbook-specific review comments are stored on the weekly entries.
+CREATE TABLE IF NOT EXISTS `feedback` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `student_id` int(10) unsigned NOT NULL,
+  `supervisor_id` int(10) unsigned NOT NULL,
+  `topic` enum('General','Eligibility','Placement','Documents','Logbook') NOT NULL DEFAULT 'General',
+  `comment` varchar(1000) NOT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`id`),
+  KEY `student_id` (`student_id`,`created_at`),
+  KEY `supervisor_id` (`supervisor_id`),
+  CONSTRAINT `feedback_ibfk_1` FOREIGN KEY (`student_id`) REFERENCES `students` (`id`) ON DELETE CASCADE,
+  CONSTRAINT `feedback_ibfk_2` FOREIGN KEY (`supervisor_id`) REFERENCES `staff` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

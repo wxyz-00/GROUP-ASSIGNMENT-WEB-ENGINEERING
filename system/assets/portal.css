@@ -246,6 +246,44 @@ progress::-moz-progress-bar { background: var(--accent); border-radius: .5rem; }
 .status-verified { color: #245c38; background: #d9f2d6; }
 .status-rejected { color: var(--red); background: #ffede5; }
 
+/* Module 7: supervisor portal */
+.supervisee header { flex-wrap: wrap; }
+.supervisee header > div { flex: 1 1 12rem; }
+.supervisee header .tag { margin-left: auto; }
+.supervisee small { display: flex; gap: .35rem; align-items: center; }
+.supervisee .job .btn { font-size: .9rem; }
+.supervisee .waiting { margin-top: .35rem; color: #64460b; }
+.back { margin-bottom: 1rem; font-size: .92rem; }
+.back .icon { transform: scaleX(-1); }
+.titled { display: flex; align-items: center; gap: .45rem; }
+.titled .icon { color: var(--accent); }
+.grow { flex: 1 1 auto; }
+.danger { background: var(--red); border-color: var(--red); }
+.danger:hover { background: #7f1f25; border-color: #7f1f25; }
+.courses-done li { gap: .5rem; }
+.courses-done li > span:first-of-type { flex: 1 1 auto; }
+.courses-done small { display: inline; color: var(--muted); }
+.review-doc { display: grid; gap: .6rem; border-top: 1px solid var(--line); padding-top: 1rem; }
+.review-doc .saved-file { margin-top: 0; }
+.review-doc strong small { display: inline; }
+.review-form { display: grid; gap: .6rem; }
+.review-form label small { display: inline; font-weight: 450; }
+.review-form .actions { justify-content: flex-start; padding-top: 0; }
+.log-entry { display: grid; gap: .8rem; align-content: start; }
+.log-entry p { margin-top: .25rem; white-space: pre-line; overflow-wrap: anywhere; }
+.log-entry > .row h3 { margin: 0; }
+.logbook-comment { padding: .8rem; border-left: 3px solid var(--accent); background: #f5faff; }
+.logbook-edit { width: fit-content; }
+textarea {
+    display: block; width: 100%; min-height: 7.5rem; margin-top: .45rem; padding: .65rem .8rem;
+    border-radius: 9px; border: 1px solid #bdcad1; background: #fff; resize: vertical;
+    font: inherit; font-size: 1rem; font-weight: 425; color: var(--ink);
+}
+textarea:focus { border-color: var(--accent); }
+.note { display: grid; gap: .6rem; }
+.note p { color: var(--ink); white-space: pre-line; }
+#history .note { border-top: 1px solid var(--line); padding-top: 1rem; }
+
 @media (min-width: 520px) {
     .doc-upload { grid-template-columns: minmax(0, 1fr) auto; align-items: stretch; }
     .fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
