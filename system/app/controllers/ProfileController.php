@@ -10,7 +10,7 @@ final class ProfileController
         $this->staff->assign($id); // Module 7: make sure the student has a supervisor
         session_regenerate_id(true);
         $_SESSION = ['id' => $id];
-        redirect('profile', $message);
+        redirect('dashboard', $message);
     }
 
     /** Module 7: staff use the same login form but get their own session key. */

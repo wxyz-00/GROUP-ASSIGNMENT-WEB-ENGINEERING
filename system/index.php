@@ -21,8 +21,9 @@ foreach (['models', 'controllers'] as $folder) {
 try {
     startSession();
     $page = field('page', $_GET)
-        ?: (isset($_SESSION['id']) ? 'profile' : (isset($_SESSION['staff']) ? 'supervisor' : 'login'));
+        ?: (isset($_SESSION['id']) ? 'dashboard' : (isset($_SESSION['staff']) ? 'supervisor' : 'login'));
     $methods = [
+        'dashboard' => ['GET'], 'dashboard-live' => ['GET'],
         'login' => ['GET', 'POST'], 'register' => ['GET', 'POST'], 'logout' => ['POST'],
         'profile' => ['GET', 'POST'], 'eligibility' => ['GET', 'POST'],
         'companies' => ['GET'], 'search' => ['GET'], 'placement' => ['GET', 'POST'],
@@ -53,7 +54,7 @@ try {
             $profile->logout();
         }
         if ($public) {
-            redirect('profile');
+            redirect('dashboard');
         }
         if (in_array($page, $staffPages, true)) {
             problem(403, 'This page is only for academic supervisors.');
@@ -70,7 +71,7 @@ try {
             problem(403, 'This page is only for students. Supervisors can use My students.');
         }
     } elseif (!$public) {
-        if (in_array($page, ['search', 'download', 'review-file'], true)) {
+        if (in_array($page, ['search', 'download', 'review-file', 'dashboard-live'], true)) {
             problem(401, 'Sign in to continue.');
         }
         redirect('login', 'Sign in to access your training record.');
@@ -84,6 +85,9 @@ try {
     $logbook = new Logbook($db);
     $supervisor = new SupervisorController($staff, $feedback, $eligibility, $placements, $files, $logbook);
     match ($page) {
+        'dashboard', 'dashboard-live' => (new DashboardController(
+            new Dashboard($eligibility, $placements, $files, $logbook, $staff, $feedback)
+        ))->show($id, $page === 'dashboard-live'),
         'register', 'profile' => $profile->edit($id),
         'login' => $profile->login(),
         'logout' => $profile->logout(),

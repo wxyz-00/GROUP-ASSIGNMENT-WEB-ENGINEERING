@@ -12,13 +12,13 @@ final class Feedback
     public function __construct(private Database $db) {}
 
     /** Newest first, with the supervisor's name. */
-    public function forStudent(int $student): array
+    public function forStudent(int $student, bool $preview = false): array
     {
         return $this->db->run(
             'SELECT f.id, f.topic, f.comment, f.created_at, s.full_name AS supervisor
              FROM feedback f JOIN staff s ON s.id = f.supervisor_id
              WHERE f.student_id = ?
-             ORDER BY f.created_at DESC, f.id DESC',
+             ORDER BY f.created_at DESC, f.id DESC' . ($preview ? ' LIMIT 3' : ''),
             [$student]
         )->fetchAll();
     }

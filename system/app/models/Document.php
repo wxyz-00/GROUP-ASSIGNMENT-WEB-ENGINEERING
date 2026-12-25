@@ -62,10 +62,11 @@ final class Document
     }
 
     /** Counts for the progress bar (also useful for the Module 8 dashboard). */
-    public function summary(int $student): array
+    public function summary(int $student, ?array $documents = null): array
     {
         $required = $uploaded = $verified = $rejected = 0;
-        foreach ($this->all($student) as $doc) {
+        // The dashboard can pass this student's already-loaded list for the same snapshot.
+        foreach ($documents ?? $this->all($student) as $doc) {
             if (!$doc['required']) {
                 continue;
             }

@@ -1,5 +1,29 @@
 'use strict';
 
+const moreButton = document.querySelector('.student-more-trigger');
+const moreMenu = document.querySelector('#student-more-menu');
+if (moreButton && moreMenu instanceof HTMLDialogElement) {
+    const closeButton = moreMenu.querySelector('.student-more-close');
+    const syncExpanded = () => moreButton.setAttribute('aria-expanded', String(moreMenu.open));
+
+    moreButton.addEventListener('click', () => {
+        if (moreMenu.open) {
+            moreMenu.close();
+        } else {
+            moreMenu.showModal();
+            syncExpanded();
+        }
+    });
+    closeButton.addEventListener('click', () => moreMenu.close());
+    moreMenu.addEventListener('click', event => {
+        if (event.target === moreMenu) moreMenu.close();
+    });
+    moreMenu.addEventListener('close', () => {
+        syncExpanded();
+        moreButton.focus();
+    });
+}
+
 for (const form of document.querySelectorAll('form[method="post"]')) {
     let disabledButtons = [];
     form.addEventListener('submit', event => {
